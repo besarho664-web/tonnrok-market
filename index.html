@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>TonnRok Market</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#0a0e0d;--panel:#121917;--panel2:#18211e;--border:#233029;
+    --txt:#eef5f1;--muted:#7f9189;--accent:#00e0a4;--accent2:#ff8a3d;--danger:#ff4d6d;
+  }
+  body{background:var(--bg);color:var(--txt);padding-bottom:84px;overflow-x:hidden}
+  ::-webkit-scrollbar{display:none}
+  svg{display:block}
+
+  .top{padding:16px 18px 10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(10,14,13,.92);backdrop-filter:blur(12px);z-index:50}
+  .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:-.5px}
+  .brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#009e74);display:flex;align-items:center;justify-content:center;color:#04130e;font-weight:900;font-size:16px}
+  .brand span{color:var(--accent2)}
+  .top-right{display:flex;gap:8px;align-items:center}
+  .top-btn{width:40px;height:40px;border-radius:12px;background:var(--panel);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--txt);position:relative}
+  .balance-pill{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:800;color:var(--accent);cursor:pointer;white-space:nowrap}
+  .balance-pill small{color:var(--muted);font-weight:600;font-size:11px;display:block}
+
+  .search-wrap{padding:0 18px 14px}
+  .search{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:13px 15px}
+  .search input{background:none;border:none;outline:none;color:var(--txt);font-size:15px;flex:1}
+  .search input::placeholder{color:var(--muted)}
+  .search svg{color:var(--muted);flex-shrink:0}
+
+  .hero{margin:0 18px 20px;border-radius:20px;padding:22px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0f2e26,#143a2f 60%,#1d2e1f);border:1px solid var(--border)}
+  .hero::before{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0,224,164,.35),transparent 70%);top:-80px;right:-60px}
+  .hero::after{content:'';position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,.25),transparent 70%);bottom:-60px;left:-40px}
+  .hero-inner{position:relative;z-index:2}
+  .hero-tag{display:inline-block;font-size:11px;font-weight:800;color:#04130e;background:var(--accent);padding:4px 10px;border-radius:20px;margin-bottom:10px}
+  .hero h2{font-size:22px;font-weight:900;line-height:1.15;margin-bottom:6px;max-width:240px}
+  .hero p{font-size:13px;color:#a8c4b8;margin-bottom:14px;max-width:250px}
+  .hero-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent2);color:#1a0d02;border:none;border-radius:12px;padding:11px 18px;font-weight:800;font-size:13px;cursor:pointer}
+
+  .sec-head{display:flex;align-items:center;justify-content:space-between;padding:0 18px;margin-bottom:12px}
+  .sec-title{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+  .sec-title svg{color:var(--accent)}
+
+  .deposit{margin:0 18px 24px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:16px}
+  .tabs{display:flex;gap:6px;background:var(--bg);border-radius:13px;padding:5px;margin-bottom:15px}
+  .tab{flex:1;display:flex;align-items:center;justify-content:center;padding:9px 0;border-radius:9px;cursor:pointer;transition:.2s;color:var(--muted);font-size:12.5px;font-weight:700}
+  .tab.active{background:var(--panel2);color:var(--accent);box-shadow:inset 0 0 0 1px var(--border)}
+  .dep-title{font-size:15px;font-weight:800;margin-bottom:12px}
+  .dep-row{display:flex;gap:10px;margin-bottom:12px}
+  .dep-field{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 13px}
+  .dep-field label{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
+  .dep-field input{background:none;border:none;outline:none;color:var(--txt);font-size:16px;font-weight:700;width:100%}
+  .dep-info{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .comm{background:#12352a;color:var(--accent);border-radius:7px;padding:3px 9px;font-size:11.5px;font-weight:800;margin-left:6px}
+  .pay-btn{width:100%;border:none;border-radius:13px;padding:15px;font-size:15px;font-weight:800;color:#04130e;background:linear-gradient(135deg,var(--accent),#00b384);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+  .pay-btn:active{transform:scale(.98)}
+
+  .filters{display:flex;gap:8px;padding:0 18px 14px;overflow-x:auto}
+  .chip{white-space:nowrap;background:var(--panel);border:1px solid var(--border);color:var(--muted);border-radius:20px;padding:8px 15px;font-size:13px;font-weight:700;cursor:pointer}
+  .chip.active{background:var(--accent);color:#04130e;border-color:var(--accent)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:0 18px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .card-img{width:100%;height:118px;object-fit:cover;background:var(--panel2)}
+  .card-body{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .tag-row{display:flex;gap:4px;flex-wrap:wrap}
+  .tag{font-size:9px;font-weight:800;padding:3px 6px;border-radius:5px}
+  .tag.auto{background:#12352a;color:var(--accent)}
+  .tag.safe{background:#2e2312;color:var(--accent2)}
+  .card-game{font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+  .card-title{font-size:13px;font-weight:700;line-height:1.25}
+  .card-seller{font-size:10px;color:var(--muted);margin-top:auto}
+  .card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+  .card-price{font-size:15px;font-weight:900}
+  .card-price small{font-size:10px;color:var(--muted);font-weight:600}
+  .add-mini{background:var(--accent);border:none;color:#04130e;width:30px;height:30px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .del-mini{background:#2a151c;border:none;color:var(--danger);width:30px;height:30px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+  .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(18,25,23,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;padding:8px 0 10px;z-index:60}
+  .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--muted);cursor:pointer;font-weight:700;position:relative}
+  .nav-item.active{color:var(--accent)}
+  .nav-item svg{width:22px;height:22px}
+  .nav-badge{background:var(--danger);color:#fff;font-size:9px;border-radius:50%;padding:1px 5px;position:absolute;top:-3px;right:14px;font-weight:800}
+
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:200}
+  .modal-bg.active{display:flex}
+  .modal{background:var(--panel);border-radius:24px 24px 0 0;width:100%;max-width:500px;padding:22px 18px 28px;max-height:92vh;overflow-y:auto;border-top:1px solid var(--border)}
+  .modal h2{font-size:18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+  .modal label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .modal input,.modal textarea,.modal select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--txt);padding:13px;border-radius:12px;font-size:14px;margin-bottom:13px;outline:none;font-family:inherit}
+  .modal textarea{min-height:65px;resize:vertical}
+  .modal input:focus,.modal textarea:focus{border-color:var(--accent)}
+  .upload-label{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bg);border:2px dashed var(--border);border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:14px;margin-bottom:13px;cursor:pointer;font-weight:700}
+  .img-preview{width:100%;height:150px;border-radius:12px;object-fit:cover;margin-bottom:13px;display:none;border:1px solid var(--border)}
+  .modal-actions{display:flex;gap:10px;margin-top:6px}
+  .modal-actions button{flex:1;padding:14px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;border:none}
+  .btn-save{background:var(--accent);color:#04130e}
+  .btn-cancel{background:var(--panel2);color:var(--txt);border:1px solid var(--border)}
+
+  .cart-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+  .cart-item img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+  .cart-item-info{flex:1}
+  .cart-item-info b{font-size:13.5px;display:block}
+  .cart-item-info span{font-size:12px;color:var(--accent)}
+  .qty{display:flex;align-items:center;gap:7px}
+  .qty button{background:var(--panel2);border:1px solid var(--border);color:var(--txt);width:27px;height:27px;border-radius:8px;cursor:pointer;font-weight:800}
+  .qty span{min-width:18px;text-align:center;font-weight:800}
+  .remove{background:none;border:none;color:var(--danger);cursor:pointer}
+  .total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+  .total span:last-child{color:var(--accent)}
+  .empty{text-align:center;padding:40px 0;color:var(--muted);font-size:14px}
+
+  .profile-avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#007a5a);display:flex;align-items:center;justify-content:center;font-size:42px;margin:0 auto 12px;border:3px solid var(--panel2)}
+  .profile-name{text-align:center;font-size:20px;font-weight:900}
+  .profile-login{text-align:center;font-size:13px;color:var(--muted);margin-bottom:16px}
+  .balance-card{background:linear-gradient(135deg,#12352a,#1d2e1f);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}
+  .balance-card .lbl{font-size:12px;color:var(--muted)}
+  .balance-card .val{font-size:28px;font-weight:900;color:var(--accent);margin:4px 0 12px}
+  .mini-btn{background:var(--panel2);border:1px solid var(--border);color:var(--txt);border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;flex:1}
+  .mini-btn.primary{background:var(--accent);color:#04130e;border-color:var(--accent)}
+  .order-row{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:8px;font-size:12.5px}
+  .order-row b{color:var(--accent)}
+  .avatar-picker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .avatar-opt{width:42px;height:42px;border-radius:12px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
+  .avatar-opt.sel{border-color:var(--accent);background:#12352a}
+  .auth-tabs{display:flex;gap:6px;background:var(--bg);border-radius:12px;padding:5px;margin-bottom:16px}
+  .auth-tab{flex:1;text-align:center;padding:10px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted);cursor:pointer}
+  .auth-tab.active{background:var(--panel2);color:var(--accent)}
+  .hint{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="top">
+  <div class="brand">
+    <div class="brand-mark">T</div>
+    <div>Tonn<span>Rok</span></div>
+  </div>
+  <div class="top-right">
+    <div class="balance-pill" id="balPill" onclick="openProfile()" style="display:none">
+      <small>Баланс</small><span id="balTop">0 ₽</span>
+    </div>
+    <div class="top-btn" onclick="openCart()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    </div>
+    <div class="top-btn" id="authBtn" onclick="openAuth()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="search">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="search" placeholder="Поиск игр и товаров..." oninput="render()">
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">НОВЫЙ СЕЗОН</div>
+    <h2>Твой игровой маркет</h2>
+    <p>Аккаунты, валюта, скины и бусты — всё в одном месте</p>
+    <button class="hero-btn" onclick="openAdd()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Выставить товар
+    </button>
+  </div>
+</div>
+
+<!-- DEPOSIT -->
+<div class="sec-head">
+  <div class="sec-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+    Пополнение
+  </div>
+</div>
+<div class="deposit">
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab(this,'Steam')">Steam</div>
+    <div class="tab" onclick="switchTab(this,'Roblox')">Roblox</div>
+    <div class="tab" onclick="switchTab(this,'Telegram')">Telegram</div>
+    <div class="tab" onclick="switchTab(this,'UC')">UC</div>
+  </div>
+  <div class="dep-title" id="depTitle">Пополнение Steam</div>
+  <div class="dep-row">
+    <div class="dep-field"><label>Логин</label><input id="depLogin" placeholder="Логин"></div>
+    <div class="dep-field"><label>Сумма</label><input id="depAmount" type="number" value="1000"></div>
+  </div>
+  <div class="dep-info">
+    <div>Комиссия <span class="comm">5%</span></div>
+  </div>
+  <button class="pay-btn" onclick="pay()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
+    Оплатить <span id="paySum">1050 ₽</span>
+  </button>
+</div>
+
+<!-- FILTERS -->
+<div class="filters" id="filters">
+  <div class="chip active" onclick="setCat('',this)">Все</div>
+  <div class="chip" onclick="setCat('Аккаунты',this)">Аккаунты</div>
+  <div class="chip" onclick="setCat('Скины',this)">Скины</div>
+  <div class="chip" onclick="setCat('Валюта',this)">Валюта</div>
+  <div class="chip" onclick="setCat('Бусты',this)">Бусты</div>
+  <div class="chip" onclick="setCat('Ключи',this)">Ключи</div>
+  <div class="chip" onclick="setCat('Аксессуары',this)">Аксессуары</div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="sec-head">
+  <div class="sec-title">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
+    Товары
+  </div>
+</div>
+<div class="grid" id="grid"></div>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-item active" onclick="scrollTo(0,0)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    Поиск
+  </div>
+  <div class="nav-item" onclick="openAdd()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    Продать
+  </div>
+  <div class="nav-item" onclick="openCart()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+    <span class="nav-badge" id="cartCount">0</span>
+    Корзина
+  </div>
+  <div class="nav-item" onclick="openProfile()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Профиль
+  </div>
+</div>
+
+<!-- AUTH -->
+<div class="modal-bg" id="authModal">
+  <div class="modal">
+    <h2>Аккаунт <span onclick="closeModal('authModal')" style="cursor:pointer;color:var(--muted);font-size:20px">✕</span></h2>
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tabLogin" onclick="switchAuth('login')">Вход</div>
+      <div class="auth-tab" id="tabReg" onclick="switchAuth('reg')">Регистрация</div>
+    </div>
+    <div id="regFields" style="display:none">
+      <label>Имя (ник)</label>
+      <input id="regName" placeholder="Например: TonnRok">
+      <label>Логин</label>
+      <input id="regLogin" placeholder="Без пробелов">
+      <label>Пароль</label>
+      <input id="regPass" type="password" placeholder="Минимум 4 символа">
+      <label>Аватар</label>
+      <div class="avatar-picker" id="avatarPicker"></div>
+    </div>
+    <div id="loginFields">
+      <label>Логин</label>
+      <input id="loginLogin" placeholder="Ваш логин">
+      <label>Пароль</label>
+      <input id="loginPass" type="password" placeholder="Ваш пароль">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('authModal')">Отмена</button>
+      <button class="btn-save" id="authSubmit" onclick="submitAuth()">Войти</button>
+    </div>
+    <div class="hint">Демо-аккаунт: логин <b>demo</b>, пароль <b>1234</b></div>
+  </div>
+</div>
+
+<!-- ADD PRODUCT -->
+<div class="modal-bg" id="addModal">
+  <div class="modal">
+    <h2>Выставить товар <span onclick="closeModal('addModal')" style="cursor:pointer;color:var(--muted);font-size:20px">✕</span></h2>
+    <label>Игра</label>
+    <input id="pGame" list="gameList" placeholder="Например: Brawl Stars">
+    <datalist id="gameList"></datalist>
+    <label>Название</label>
+    <input id="pName" placeholder="Например: 10000 гемов">
+    <label>Категория</label>
+    <select id="pCat">
+      <option>Аккаунты</option><option>Скины</option><option>Валюта</option>
+      <option>Бусты</option><option>Ключи</option><option>Аксессуары</option>
+    </select>
+    <label>Цена (₽)</label>
+    <input id="pPrice" type="number" placeholder="990">
+    <label>Описание</label>
+    <textarea id="pDesc" placeholder="Короткое описание"></textarea>
+    <label>Фото из галереи</label>
+    <input type="file" id="pImgFile" accept="image/*" style="display:none" onchange="previewImage(this)">
+    <label for="pImgFile" class="upload-label">📷 Выбрать фото с телефона</label>
+    <img id="imgPreview" class="img-preview">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('addModal')">Отмена</button>
+      <button class="btn-save" onclick="saveProduct()">Выставить</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART -->
+<div class="modal-bg" id="cartModal">
+  <div class="modal">
+    <h2>Корзина <span onclick="closeModal('cartModal')" style="cursor:pointer;color:var(--muted);font-size:20px">✕</span></h2>
+    <div id="cartItems"></div>
+    <button class="pay-btn" style="margin-top:16px" onclick="checkout()">Оплатить с баланса</button>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="modal-bg" id="profileModal">
+  <div class="modal">
+    <h2>Профиль <span onclick="closeModal('profileModal')" style="cursor:pointer;color:var(--muted);font-size:20px">✕</span></h2>
+    <div id="profileContent"></div>
+ 
