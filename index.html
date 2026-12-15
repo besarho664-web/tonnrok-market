@@ -316,4 +316,324 @@
   <div class="modal">
     <h2>Профиль <span onclick="closeModal('profileModal')" style="cursor:pointer;color:var(--muted);font-size:20px">✕</span></h2>
     <div id="profileContent"></div>
- 
+ <!-- SETTINGS -->
+<div class="modal-bg" id="settingsModal">
+  <div class="modal">
+    <h2>Настройки <span onclick="closeModal('settingsModal')" style="cursor:pointer;color:var(--muted);font-size:20px">✕</span></h2>
+    <label>Имя</label>
+    <input id="setName" placeholder="Новое имя">
+    <label>Логин</label>
+    <input id="setLogin" placeholder="Новый логин">
+    <label>Новый пароль (оставь пустым, если не менять)</label>
+    <input id="setPass" type="password" placeholder="Новый пароль">
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal('settingsModal')">Отмена</button>
+      <button class="btn-save" onclick="saveSettings()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const GAMES = ["Brawl Stars","Dota 2","Counter-Strike 2","GTA V","Minecraft","Roblox","Fortnite","Valorant","League of Legends","Apex Legends","PUBG","PUBG Mobile","Call of Duty: Warzone","World of Warcraft","Overwatch 2","Rust","Rainbow Six Siege","Escape from Tarkov","Destiny 2","Genshin Impact","Honkai: Star Rail","Zenless Zone Zero","Wuthering Waves","Mobile Legends","Free Fire","Standoff 2","Clash Royale","Clash of Clans","Among Us","Fall Guys","Rocket League","EA FC 24","eFootball","The Sims 4","Stardew Valley","Terraria","Hollow Knight","Hades","Dead Cells","Celeste","Cuphead","Factorio","Cities: Skylines","Civilization VI","Age of Empires IV","StarCraft II","Elden Ring","Dark Souls III","Bloodborne","Sekiro","The Witcher 3","Cyberpunk 2077","Red Dead Redemption 2","Skyrim","Fallout 4","Baldur's Gate 3","God of War","The Last of Us","Spider-Man 2","Ghost of Tsushima","Horizon Zero Dawn","Resident Evil 4","Resident Evil Village","Silent Hill 2","Doom Eternal","Half-Life 2","Portal 2","Left 4 Dead 2","Payday 2","DayZ","ARK","Valheim","Raft","The Forest","Sons of the Forest","7 Days to Die","No Man's Sky","Sea of Thieves","Garry's Mod","VRChat","Phasmophobia","Lethal Company","It Takes Two","Human Fall Flat","Assassin's Creed Mirage","Assassin's Creed Valhalla","Far Cry 6","Forza Horizon 5","Gran Turismo 7","Need for Speed","BeamNG.drive","Euro Truck Simulator 2","War Thunder","World of Tanks","Hell Let Loose","Arma 3","Warframe","Path of Exile 2","Diablo IV","Lost Ark","Black Desert","Final Fantasy XIV","Persona 5 Royal","Monster Hunter Wilds","Nier: Automata","Subnautica","RimWorld","Planet Coaster","Kerbal Space Program","Astroneer","Space Engineers","Crossout","Warface","Titanfall 2","Battlefield 2042","Halo Infinite","Ori and the Will of the Wisps","Little Nightmares","Outlast","Dead Space","Poppy Playtime","Palworld","Marvel Rivals","Throne and Liberty","New World","Lineage 2","Guild Wars 2","Hogwarts Legacy","Mortal Kombat 1","Street Fighter 6","Tekken 8","Dragon Ball FighterZ","Naruto Storm 4","Punishing: Gray Raven","Arknights","Blue Archive","Pokemon GO","Pokemon Unite","Yu-Gi-Oh! Master Duel","Hearthstone","Balatro"];
+const UNIQUE_GAMES=[...new Set(GAMES)].sort();
+document.getElementById('gameList').innerHTML=UNIQUE_GAMES.map(g=>`<option value="${g}">`).join('');
+
+const DB = {
+  get(k,def){try{return JSON.parse(localStorage.getItem('trm_'+k))??def}catch{return def}},
+  set(k,v){localStorage.setItem('trm_'+k,JSON.stringify(v))}
+};
+
+let users = DB.get('users',[]);
+let currentUser = DB.get('current',null);
+let products = DB.get('products',null);
+let carts = DB.get('carts',{});
+let orders = DB.get('orders',[]);
+
+if(!products){
+  products=[
+    {id:1,game:'Brawl Stars',name:'10000 гемов',cat:'Валюта',price:1490,desc:'Быстрая заливка',img:'https://picsum.photos/seed/brawl/400/300',seller:'TonnRok'},
+    {id:2,game:'Dota 2',name:'Аккаунт 8000 MMR',cat:'Аккаунты',price:15900,desc:'Immortal, все герои',img:'https://picsum.photos/seed/dota/400/300',seller:'TonnRok'},
+    {id:3,game:'Counter-Strike 2',name:'AK-47 Redline',cat:'Скины',price:3490,desc:'Float 0.18',img:'https://picsum.photos/seed/cs2/400/300',seller:'TonnRok'},
+    {id:4,game:'Genshin Impact',name:'5000 Primogems',cat:'Валюта',price:2990,desc:'Безопасно',img:'https://picsum.photos/seed/genshin/400/300',seller:'TonnRok'},
+    {id:5,game:'Valorant',name:'Буст до Immortal',cat:'Бусты',price:7900,desc:'24/7',img:'https://picsum.photos/seed/valo/400/300',seller:'TonnRok'},
+    {id:6,game:'Minecraft',name:'Java Edition ключ',cat:'Ключи',price:1890,desc:'Мгновенно',img:'https://picsum.photos/seed/mc/400/300',seller:'TonnRok'}
+  ];
+  DB.set('products',products);
+}
+
+if(!users.length){
+  users=[{login:'demo',name:'Demo',pass:'1234',avatar:'🦊',balance:5000}];
+  DB.set('users',users);
+}
+
+let currentImg='';
+let currentCat='';
+
+function updateAuthUI(){
+  const pill=document.getElementById('balPill');
+  if(currentUser){
+    pill.style.display='block';
+    const u=users.find(x=>x.login===currentUser);
+    document.getElementById('balTop').textContent=(u?.balance||0).toLocaleString('ru-RU')+' ₽';
+  } else {
+    pill.style.display='none';
+  }
+}
+
+function openAuth(){document.getElementById('authModal').classList.add('active')}
+function closeModal(id){document.getElementById(id).classList.remove('active')}
+function switchAuth(mode){
+  const loginMode = mode==='login';
+  document.getElementById('tabLogin').classList.toggle('active',loginMode);
+  document.getElementById('tabReg').classList.toggle('active',!loginMode);
+  document.getElementById('loginFields').style.display=loginMode?'block':'none';
+  document.getElementById('regFields').style.display=loginMode?'none':'block';
+  document.getElementById('authSubmit').textContent=loginMode?'Войти':'Зарегистрироваться';
+}
+
+const AVATARS=['🦊','🐉','🐺','🦁','🐯','🐼','🦄','🐸','👾','🤖'];
+let selectedAvatar='🦊';
+document.getElementById('avatarPicker').innerHTML=AVATARS.map(a=>`<div class="avatar-opt" onclick="pickAvatar('${a}',this)">${a}</div>`).join('');
+function pickAvatar(a,el){selectedAvatar=a;document.querySelectorAll('.avatar-opt').forEach(x=>x.classList.remove('sel'));el.classList.add('sel')}
+
+function submitAuth(){
+  const isLogin=document.getElementById('tabLogin').classList.contains('active');
+  if(isLogin){
+    const login=document.getElementById('loginLogin').value.trim();
+    const pass=document.getElementById('loginPass').value;
+    const u=users.find(x=>x.login===login);
+    if(!u||u.pass!==pass)return alert('Неверный логин или пароль');
+    currentUser=login;DB.set('current',login);
+    closeModal('authModal');updateAuthUI();render();
+    alert('Добро пожаловать, '+u.name+'!');
+  } else {
+    const name=document.getElementById('regName').value.trim();
+    const login=document.getElementById('regLogin').value.trim();
+    const pass=document.getElementById('regPass').value;
+    if(!name||!login||pass.length<4)return alert('Заполните все поля (пароль от 4 символов)');
+    if(users.find(x=>x.login===login))return alert('Такой логин уже занят');
+    users.push({login,name,pass,avatar:selectedAvatar,balance:0});
+    DB.set('users',users);
+    currentUser=login;DB.set('current',login);
+    closeModal('authModal');updateAuthUI();render();
+    alert('Аккаунт создан! Теперь можешь пополнить баланс.');
+  }
+}
+
+function openProfile(){
+  if(!currentUser)return openAuth();
+  document.getElementById('profileModal').classList.add('active');
+  renderProfile();
+}
+
+function renderProfile(){
+  const u=users.find(x=>x.login===currentUser);
+  const myOrders=orders.filter(o=>o.user===currentUser);
+  document.getElementById('profileContent').innerHTML=`
+    <div class="profile-avatar">${u.avatar}</div>
+    <div class="profile-name">${u.name}</div>
+    <div class="profile-login">@${u.login}</div>
+    <div class="balance-card">
+      <div class="lbl">Баланс</div>
+      <div class="val">${u.balance.toLocaleString('ru-RU')} ₽</div>
+      <div style="display:flex;gap:8px">
+        <button class="mini-btn primary" onclick="scrollToDeposit()">Пополнить</button>
+        <button class="mini-btn" onclick="closeModal('profileModal');openSettings()">Настройки</button>
+      </div>
+    </div>
+    <div style="font-weight:800;font-size:15px;margin-bottom:8px">История покупок</div>
+    ${myOrders.length?myOrders.map(o=>`
+      <div class="order-row">
+        <b>${o.total.toLocaleString('ru-RU')} ₽</b> — ${o.items.map(i=>i.name).join(', ')}
+        <small style="display:block;color:var(--muted);font-size:11px;margin-top:3px">${new Date(o.date).toLocaleString('ru-RU')}</small>
+      </div>
+    `).join(''):'<div class="empty" style="padding:20px 0">Покупок ещё не было</div>'}
+    <div style="margin-top:14px">
+      <button class="mini-btn" style="width:100%" onclick="logout()">Выйти из аккаунта</button>
+    </div>
+  `;
+}
+
+function scrollToDeposit(){
+  closeModal('profileModal');
+  document.querySelector('.deposit').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function openSettings(){
+  const u=users.find(x=>x.login===currentUser);
+  document.getElementById('setName').value=u.name;
+  document.getElementById('setLogin').value=u.login;
+  document.getElementById('setPass').value='';
+  document.getElementById('settingsModal').classList.add('active');
+}
+
+function saveSettings(){
+  const u=users.find(x=>x.login===currentUser);
+  const name=document.getElementById('setName').value.trim();
+  const login=document.getElementById('setLogin').value.trim();
+  const pass=document.getElementById('setPass').value;
+  if(!name||!login)return alert('Имя и логин не могут быть пустыми');
+  if(login!==u.login&&users.find(x=>x.login===login))return alert('Логин занят');
+  u.name=name;u.login=login;
+  if(pass.length>=4)u.pass=pass; else if(pass.length>0)return alert('Пароль от 4 символов');
+  currentUser=login;
+  DB.set('users',users);DB.set('current',login);
+  closeModal('settingsModal');updateAuthUI();renderProfile();
+  alert('Настройки сохранены');
+}
+
+function logout(){
+  currentUser=null;DB.set('current',null);
+  closeModal('profileModal');updateAuthUI();
+  alert('Вы вышли из аккаунта');
+}
+
+function render(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const filtered=products.filter(p=>{
+    const ms=p.name.toLowerCase().includes(q)||(p.game||'').toLowerCase().includes(q)||(p.desc||'').toLowerCase().includes(q);
+    const mc=!currentCat||p.cat===currentCat;
+    return ms&&mc;
+  });
+  const grid=document.getElementById('grid');
+  if(!filtered.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">Ничего не найдено 🫤</div>';return}
+  grid.innerHTML=filtered.map(p=>`
+    <div class="card">
+      <img class="card-img" src="${p.img||'https://picsum.photos/seed/'+p.id+'/400/300'}" onerror="this.src='https://picsum.photos/seed/fb/400/300'">
+      <div class="card-body">
+        <div class="tag-row"><span class="tag auto">⚡ Автовыдача</span><span class="tag safe">✓ Безопасно</span></div>
+        <div class="card-game">${p.game||'Игра'}</div>
+        <div class="card-title">${p.name}</div>
+        <div class="card-seller">👤 ${p.seller||'Продавец'}</div>
+        <div class="card-bottom">
+          <div class="card-price">${p.price.toLocaleString('ru-RU')} <small>₽</small></div>
+          <div style="display:flex;gap:5px">
+            <button class="del-mini" onclick="deleteProduct(${p.id})">🗑</button>
+            <button class="add-mini" onclick="addToCart(${p.id})">+</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function setCat(c,el){
+  currentCat=c;
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');render();
+}
+
+function openAdd(){
+  if(!currentUser)return openAuth();
+  document.getElementById('addModal').classList.add('active');
+}
+function previewImage(input){
+  const f=input.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{currentImg=e.target.result;const img=document.getElementById('imgPreview');img.src=currentImg;img.style.display='block'};
+  r.readAsDataURL(f);
+}
+function saveProduct(){
+  const game=document.getElementById('pGame').value.trim();
+  const name=document.getElementById('pName').value.trim();
+  const price=parseFloat(document.getElementById('pPrice').value);
+  if(!name||isNaN(price)||price<0)return alert('Заполни название и цену');
+  products.unshift({id:Date.now(),game:game||'Не указана',name,cat:document.getElementById('pCat').value,price,desc:document.getElementById('pDesc').value.trim(),img:currentImg,seller:users.find(x=>x.login===currentUser)?.name||'Продавец'});
+  DB.set('products',products);render();closeModal('addModal');
+  currentImg='';document.getElementById('imgPreview').style.display='none';
+  document.getElementById('pImgFile').value='';
+  ['pGame','pName','pPrice','pDesc'].forEach(id=>document.getElementById(id).value='');
+}
+function deleteProduct(id){
+  if(!confirm('Удалить?'))return;
+  products=products.filter(p=>p.id!==id);DB.set('products',products);render();
+}
+
+function getCart(){if(!currentUser)return[];return carts[currentUser]||[]}
+function setCart(c){if(!currentUser)return;carts[currentUser]=c;DB.set('carts',carts);updateCartCount()}
+
+function addToCart(id){
+  if(!currentUser)return openAuth();
+  const cart=getCart();
+  const it=cart.find(c=>c.id===id);
+  if(it)it.qty++;
+  else{const p=products.find(p=>p.id===id);if(p)cart.push({...p,qty:1})}
+  setCart(cart);
+}
+function updateCartCount(){
+  const c=getCart();
+  document.getElementById('cartCount').textContent=c.reduce((s,x)=>s+x.qty,0);
+}
+function openCart(){if(!currentUser)return openAuth();document.getElementById('cartModal').classList.add('active');renderCart()}
+function renderCart(){
+  const c=getCart(),el=document.getElementById('cartItems');
+  if(!c.length){el.innerHTML='<div class="empty">Корзина пуста 🛒</div>';return}
+  el.innerHTML=c.map(x=>`
+    <div class="cart-item">
+      <img src="${x.img||'https://picsum.photos/seed/'+x.id+'/100/100'}">
+      <div class="cart-item-info"><b>${x.name}</b><span>${(x.price*x.qty).toLocaleString('ru-RU')} ₽</span></div>
+      <div class="qty">
+        <button onclick="changeQty(${x.id},-1)">−</button><span>${x.qty}</span>
+        <button onclick="changeQty(${x.id},1)">+</button>
+      </div>
+      <button class="remove" onclick="removeFromCart(${x.id})">✕</button>
+    </div>`).join('')+`
+    <div class="total"><span>Итого:</span><span>${c.reduce((s,x)=>s+x.price*x.qty,0).toLocaleString('ru-RU')} ₽</span></div>`;
+}
+function changeQty(id,d){
+  const c=getCart();const it=c.find(x=>x.id===id);if(!it)return;
+  it.qty+=d;if(it.qty<=0)c.splice(c.indexOf(it),1);
+  setCart(c);renderCart();
+}
+function removeFromCart(id){setCart(getCart().filter(x=>x.id!==id));renderCart()}
+
+function checkout(){
+  if(!currentUser)return openAuth();
+  const cart=getCart();
+  if(!cart.length)return alert('Корзина пуста');
+  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+  const u=users.find(x=>x.login===currentUser);
+  if(u.balance<total){
+    if(confirm(`Не хватает ${ (total-u.balance).toLocaleString('ru-RU') } ₽.\nПополнить баланс?`)){
+      closeModal('cartModal');scrollToDeposit();
+    }
+    return;
+  }
+  u.balance-=total;
+  orders.push({user:currentUser,total,items:cart,date:Date.now()});
+  DB.set('users',users);DB.set('orders',orders);
+  setCart([]);updateAuthUI();
+  closeModal('cartModal');renderCart();
+  alert(`✅ Оплачено!\nСписано: ${total.toLocaleString('ru-RU')} ₽\nОстаток: ${u.balance.toLocaleString('ru-RU')} ₽`);
+}
+
+let currentTab='Steam';
+function switchTab(el,name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');currentTab=name;
+  document.getElementById('depTitle').textContent='Пополнение '+name;
+}
+function pay(){
+  if(!currentUser)return openAuth();
+  const login=document.getElementById('depLogin').value.trim();
+  const amt=parseFloat(document.getElementById('depAmount').value)||0;
+  if(!login)return alert('Введите логин');
+  if(amt<50)return alert('Мин. сумма 50 ₽');
+  const u=users.find(x=>x.login===currentUser);
+  u.balance+=amt;
+  DB.set('users',users);updateAuthUI();
+  alert(`✅ Баланс пополнен на ${amt.toLocaleString('ru-RU')} ₽\nСервис: ${currentTab}\nЛогин: ${login}\nНовый баланс: ${u.balance.toLocaleString('ru-RU')} ₽`);
+}
+document.getElementById('depAmount').addEventListener('input',e=>{
+  const v=parseFloat(e.target.value)||0;
+  document.getElementById('paySum').textContent=Math.round(v*1.05).toLocaleString('ru-RU')+' ₽';
+});
+
+document.querySelectorAll('.modal-bg').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('active')});
+});
+
+if(currentUser&&!users.find(x=>x.login===currentUser))currentUser=null;
+updateAuthUI();updateCartCount();render();
+</script>
+</body>
+  </html>
