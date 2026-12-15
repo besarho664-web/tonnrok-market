@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -5,237 +7,231 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>TonnRok Market</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter','Segoe UI',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
   :root{
-    --bg:#0a0e0d;--panel:#121917;--panel2:#18211e;--border:#233029;
-    --txt:#eef5f1;--muted:#7f9189;--accent:#00e0a4;--accent2:#ff8a3d;--danger:#ff4d6d;
+    --bg:#0b0d0f;--panel:#121619;--panel2:#181d21;--border:#252c32;
+    --txt:#eef2f5;--muted:#7a8791;--accent:#00d09c;--accent2:#e5a93c;--danger:#f0546c;
   }
-  body{background:var(--bg);color:var(--txt);padding-bottom:84px;overflow-x:hidden}
+  body{background:var(--bg);color:var(--txt);padding-bottom:82px;overflow-x:hidden}
   ::-webkit-scrollbar{display:none}
   svg{display:block}
+  .hidden{display:none!important}
 
-  .top{padding:16px 18px 10px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(10,14,13,.92);backdrop-filter:blur(12px);z-index:50}
-  .brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:-.5px}
-  .brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#009e74);display:flex;align-items:center;justify-content:center;color:#04130e;font-weight:900;font-size:16px}
+  .top{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(11,13,15,.95);backdrop-filter:blur(12px);z-index:50;border-bottom:1px solid var(--border)}
+  .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.3px}
+  .brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#008c6a);display:flex;align-items:center;justify-content:center;color:#04130e;font-weight:900;font-size:15px}
   .brand span{color:var(--accent2)}
   .top-right{display:flex;gap:8px;align-items:center}
-  .top-btn{width:40px;height:40px;border-radius:12px;background:var(--panel);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--txt);position:relative}
-  .balance-pill{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:800;color:var(--accent);cursor:pointer;white-space:nowrap}
-  .balance-pill small{color:var(--muted);font-weight:600;font-size:11px;display:block}
+  .top-btn{width:38px;height:38px;border-radius:10px;background:var(--panel);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--txt);position:relative}
+  .bal-pill{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:6px 10px;font-size:12.5px;font-weight:700;color:var(--accent);cursor:pointer}
+  .bal-pill small{color:var(--muted);font-weight:500;font-size:10px;display:block}
 
-  .search-wrap{padding:0 18px 14px}
-  .search{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:13px 15px}
-  .search input{background:none;border:none;outline:none;color:var(--txt);font-size:15px;flex:1}
+  .search-wrap{padding:12px 16px}
+  .search{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:11px 13px}
+  .search input{background:none;border:none;outline:none;color:var(--txt);font-size:14px;flex:1}
   .search input::placeholder{color:var(--muted)}
-  .search svg{color:var(--muted);flex-shrink:0}
 
-  .hero{margin:0 18px 20px;border-radius:20px;padding:22px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0f2e26,#143a2f 60%,#1d2e1f);border:1px solid var(--border)}
-  .hero::before{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0,224,164,.35),transparent 70%);top:-80px;right:-60px}
-  .hero::after{content:'';position:absolute;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,.25),transparent 70%);bottom:-60px;left:-40px}
-  .hero-inner{position:relative;z-index:2}
-  .hero-tag{display:inline-block;font-size:11px;font-weight:800;color:#04130e;background:var(--accent);padding:4px 10px;border-radius:20px;margin-bottom:10px}
-  .hero h2{font-size:22px;font-weight:900;line-height:1.15;margin-bottom:6px;max-width:240px}
-  .hero p{font-size:13px;color:#a8c4b8;margin-bottom:14px;max-width:250px}
-  .hero-btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent2);color:#1a0d02;border:none;border-radius:12px;padding:11px 18px;font-weight:800;font-size:13px;cursor:pointer}
+  .sell-banner{margin:0 16px 16px;border-radius:16px;padding:20px;background:linear-gradient(135deg,#0d2b24,#122533 65%,#1e281b);border:1px solid var(--border)}
+  .sell-banner h2{font-size:19px;font-weight:800;line-height:1.2;margin-bottom:8px}
+  .sell-banner p{font-size:12.5px;color:#9fb4ad;margin-bottom:14px}
+  .big-btn{width:100%;border:none;border-radius:11px;padding:13px;font-size:14.5px;font-weight:800;color:#04130e;background:linear-gradient(135deg,var(--accent),#00b384);cursor:pointer}
+  .big-btn:active{transform:scale(.98)}
 
-  .sec-head{display:flex;align-items:center;justify-content:space-between;padding:0 18px;margin-bottom:12px}
-  .sec-title{font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
-  .sec-title svg{color:var(--accent)}
+  .seg-row{display:flex;gap:8px;padding:0 16px 12px;overflow-x:auto}
+  .seg{white-space:nowrap;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:8px 14px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+  .seg.active{background:var(--accent);color:#04130e;border-color:var(--accent)}
 
-  .deposit{margin:0 18px 24px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:16px}
-  .tabs{display:flex;gap:6px;background:var(--bg);border-radius:13px;padding:5px;margin-bottom:15px}
-  .tab{flex:1;display:flex;align-items:center;justify-content:center;padding:9px 0;border-radius:9px;cursor:pointer;transition:.2s;color:var(--muted);font-size:12.5px;font-weight:700}
-  .tab.active{background:var(--panel2);color:var(--accent);box-shadow:inset 0 0 0 1px var(--border)}
-  .dep-title{font-size:15px;font-weight:800;margin-bottom:12px}
-  .dep-row{display:flex;gap:10px;margin-bottom:12px}
-  .dep-field{flex:1;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 13px}
-  .dep-field label{font-size:11px;color:var(--muted);display:block;margin-bottom:3px}
-  .dep-field input{background:none;border:none;outline:none;color:var(--txt);font-size:16px;font-weight:700;width:100%}
-  .dep-info{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:14px}
-  .comm{background:#12352a;color:var(--accent);border-radius:7px;padding:3px 9px;font-size:11.5px;font-weight:800;margin-left:6px}
-  .pay-btn{width:100%;border:none;border-radius:13px;padding:15px;font-size:15px;font-weight:800;color:#04130e;background:linear-gradient(135deg,var(--accent),#00b384);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
-  .pay-btn:active{transform:scale(.98)}
+  .game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 16px}
+  .game-tile{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+  .game-icon{width:100%;aspect-ratio:1;border-radius:14px;background:var(--panel2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:var(--accent);object-fit:cover}
+  .game-name{font-size:11.5px;font-weight:700;text-align:center;line-height:1.2}
+  .game-subs{font-size:10px;color:var(--muted);text-align:center}
 
-  .filters{display:flex;gap:8px;padding:0 18px 14px;overflow-x:auto}
-  .chip{white-space:nowrap;background:var(--panel);border:1px solid var(--border);color:var(--muted);border-radius:20px;padding:8px 15px;font-size:13px;font-weight:700;cursor:pointer}
-  .chip.active{background:var(--accent);color:#04130e;border-color:var(--accent)}
+  .sec-head{padding:16px 16px 10px;font-size:15px;font-weight:800}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:0 18px}
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-  .card-img{width:100%;height:118px;object-fit:cover;background:var(--panel2)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;padding:0 16px}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card-img{width:100%;height:112px;object-fit:cover;background:var(--panel2)}
   .card-body{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}
   .tag-row{display:flex;gap:4px;flex-wrap:wrap}
-  .tag{font-size:9px;font-weight:800;padding:3px 6px;border-radius:5px}
+  .tag{font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px}
   .tag.auto{background:#12352a;color:var(--accent)}
-  .tag.safe{background:#2e2312;color:var(--accent2)}
-  .card-game{font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
-  .card-title{font-size:13px;font-weight:700;line-height:1.25}
+  .tag.safe{background:#2e2612;color:var(--accent2)}
+  .card-game{font-size:9.5px;color:var(--muted);font-weight:700;text-transform:uppercase}
+  .card-title{font-size:12.5px;font-weight:700;line-height:1.25}
   .card-seller{font-size:10px;color:var(--muted);margin-top:auto}
   .card-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
-  .card-price{font-size:15px;font-weight:900}
-  .card-price small{font-size:10px;color:var(--muted);font-weight:600}
-  .add-mini{background:var(--accent);border:none;color:#04130e;width:30px;height:30px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-  .del-mini{background:#2a151c;border:none;color:var(--danger);width:30px;height:30px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .card-price{font-size:14.5px;font-weight:800}
+  .card-price small{font-size:10px;color:var(--muted)}
+  .add-mini{background:var(--accent);border:none;color:#04130e;width:28px;height:28px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
 
-  .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(18,25,23,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;padding:8px 0 10px;z-index:60}
-  .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:var(--muted);cursor:pointer;font-weight:700;position:relative}
+  .chat-row{display:flex;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--border);cursor:pointer}
+  .chat-av{width:46px;height:46px;border-radius:50%;background:var(--panel2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;border:1px solid var(--border);color:var(--accent);font-weight:800}
+  .chat-meta{flex:1;min-width:0}
+  .chat-meta b{font-size:13.5px;display:block}
+  .chat-meta p{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .chat-right{text-align:right;flex-shrink:0}
+  .chat-right span{font-size:10px;color:var(--muted);display:block}
+  .badge{background:var(--danger);color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;font-weight:800;display:inline-block;margin-top:4px}
+
+  .prof-bal{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:13px 15px;margin-bottom:16px;cursor:pointer}
+  .prof-bal b{font-size:17px;color:var(--accent)}
+  .prof-head{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+  .prof-av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#007a5a);display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;color:#04130e;font-weight:900}
+  .prof-info b{font-size:17px;display:block}
+  .prof-info .stars{color:var(--accent2);font-size:12.5px;margin-top:2px}
+  .prof-info small{color:var(--muted);font-size:11px}
+  .prof-tabs{display:flex;gap:8px;margin-bottom:14px}
+  .ptab{flex:1;text-align:center;padding:9px;border-radius:10px;background:var(--panel);border:1px solid var(--border);font-weight:800;font-size:12px;cursor:pointer;color:var(--muted)}
+  .ptab.active{background:var(--accent);color:#04130e;border-color:var(--accent)}
+  .pay-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .pay-badge{background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:6px 10px;font-size:10.5px;font-weight:800;color:var(--muted)}
+
+  .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(18,22,25,.97);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:flex;padding:7px 0 9px;z-index:60}
+  .nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted);cursor:pointer;font-weight:700;position:relative}
   .nav-item.active{color:var(--accent)}
-  .nav-item svg{width:22px;height:22px}
-  .nav-badge{background:var(--danger);color:#fff;font-size:9px;border-radius:50%;padding:1px 5px;position:absolute;top:-3px;right:14px;font-weight:800}
+  .nav-item svg{width:21px;height:21px}
+  .nav-badge{background:var(--danger);color:#fff;font-size:9px;border-radius:50%;padding:1px 5px;position:absolute;top:-3px;right:12px;font-weight:800}
 
-  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:200}
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:200}
   .modal-bg.active{display:flex}
-  .modal{background:var(--panel);border-radius:24px 24px 0 0;width:100%;max-width:500px;padding:22px 18px 28px;max-height:92vh;overflow-y:auto;border-top:1px solid var(--border)}
-  .modal h2{font-size:18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
-  .modal label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
-  .modal input,.modal textarea,.modal select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--txt);padding:13px;border-radius:12px;font-size:14px;margin-bottom:13px;outline:none;font-family:inherit}
-  .modal textarea{min-height:65px;resize:vertical}
-  .modal input:focus,.modal textarea:focus{border-color:var(--accent)}
-  .upload-label{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--bg);border:2px dashed var(--border);border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:14px;margin-bottom:13px;cursor:pointer;font-weight:700}
-  .img-preview{width:100%;height:150px;border-radius:12px;object-fit:cover;margin-bottom:13px;display:none;border:1px solid var(--border)}
-  .modal-actions{display:flex;gap:10px;margin-top:6px}
-  .modal-actions button{flex:1;padding:14px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;border:none}
+  .modal{background:var(--panel);border-radius:22px 22px 0 0;width:100%;max-width:500px;padding:20px 16px 26px;max-height:92vh;overflow-y:auto;border-top:1px solid var(--border)}
+  .modal h2{font-size:17px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+  .modal label{display:block;font-size:11.5px;color:var(--muted);margin-bottom:5px}
+  .modal input,.modal textarea,.modal select{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--txt);padding:12px;border-radius:11px;font-size:14px;margin-bottom:12px;outline:none;font-family:inherit}
+  .modal textarea{min-height:60px}
+  .upload-label{display:block;background:var(--bg);border:2px dashed var(--border);border-radius:11px;padding:15px;text-align:center;color:var(--muted);font-size:13px;margin-bottom:12px;cursor:pointer;font-weight:700}
+  .img-preview{width:100%;height:140px;border-radius:11px;object-fit:cover;margin-bottom:12px;display:none;border:1px solid var(--border)}
+  .modal-actions{display:flex;gap:10px}
+  .modal-actions button{flex:1;padding:13px;border-radius:11px;font-weight:800;font-size:14px;cursor:pointer;border:none}
   .btn-save{background:var(--accent);color:#04130e}
   .btn-cancel{background:var(--panel2);color:var(--txt);border:1px solid var(--border)}
-
-  .cart-item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
-  .cart-item img{width:52px;height:52px;border-radius:10px;object-fit:cover}
-  .cart-item-info{flex:1}
-  .cart-item-info b{font-size:13.5px;display:block}
-  .cart-item-info span{font-size:12px;color:var(--accent)}
-  .qty{display:flex;align-items:center;gap:7px}
-  .qty button{background:var(--panel2);border:1px solid var(--border);color:var(--txt);width:27px;height:27px;border-radius:8px;cursor:pointer;font-weight:800}
-  .qty span{min-width:18px;text-align:center;font-weight:800}
-  .remove{background:none;border:none;color:var(--danger);cursor:pointer}
-  .total{display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
-  .total span:last-child{color:var(--accent)}
-  .empty{text-align:center;padding:40px 0;color:var(--muted);font-size:14px}
-
-  .profile-avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#007a5a);display:flex;align-items:center;justify-content:center;font-size:42px;margin:0 auto 12px;border:3px solid var(--panel2)}
-  .profile-name{text-align:center;font-size:20px;font-weight:900}
-  .profile-login{text-align:center;font-size:13px;color:var(--muted);margin-bottom:16px}
-  .balance-card{background:linear-gradient(135deg,#12352a,#1d2e1f);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px}
-  .balance-card .lbl{font-size:12px;color:var(--muted)}
-  .balance-card .val{font-size:28px;font-weight:900;color:var(--accent);margin:4px 0 12px}
-  .mini-btn{background:var(--panel2);border:1px solid var(--border);color:var(--txt);border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px;cursor:pointer;flex:1}
-  .mini-btn.primary{background:var(--accent);color:#04130e;border-color:var(--accent)}
-  .order-row{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:11px;margin-bottom:8px;font-size:12.5px}
-  .order-row b{color:var(--accent)}
-  .avatar-picker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-  .avatar-opt{width:42px;height:42px;border-radius:12px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
-  .avatar-opt.sel{border-color:var(--accent);background:#12352a}
-  .auth-tabs{display:flex;gap:6px;background:var(--bg);border-radius:12px;padding:5px;margin-bottom:16px}
-  .auth-tab{flex:1;text-align:center;padding:10px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted);cursor:pointer}
+  .auth-tabs{display:flex;gap:6px;background:var(--bg);border-radius:11px;padding:5px;margin-bottom:14px}
+  .auth-tab{flex:1;text-align:center;padding:9px;border-radius:8px;font-weight:800;font-size:12.5px;color:var(--muted);cursor:pointer}
   .auth-tab.active{background:var(--panel2);color:var(--accent)}
-  .hint{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+  .avatar-picker{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+  .avatar-opt{width:38px;height:38px;border-radius:10px;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;font-weight:800;color:var(--muted)}
+  .avatar-opt.sel{border-color:var(--accent);background:#12352a;color:var(--accent)}
+  .hint{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
+  .empty{text-align:center;padding:36px 0;color:var(--muted);font-size:13.5px}
+  .chat-msg{max-width:80%;padding:9px 12px;border-radius:14px;margin-bottom:8px;font-size:13.5px;line-height:1.3}
+  .chat-msg.me{margin-left:auto;background:var(--accent);color:#04130e}
+  .chat-msg.them{background:var(--panel2);border:1px solid var(--border)}
+  .order-row{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;font-size:12.5px}
+  .order-row b{color:var(--accent)}
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <div class="top">
-  <div class="brand">
-    <div class="brand-mark">T</div>
-    <div>Tonn<span>Rok</span></div>
-  </div>
+  <div class="brand"><div class="brand-mark">T</div><div>Tonn<span>Rok</span></div></div>
   <div class="top-right">
-    <div class="balance-pill" id="balPill" onclick="openProfile()" style="display:none">
-      <small>Баланс</small><span id="balTop">0 ₽</span>
+    <div class="bal-pill" id="balPill" onclick="goTab('profile')" style="display:none"><small>Баланс</small><span id="balTop">0 ₽</span></div>
+    <div class="top-btn" onclick="goTab('cart')">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
     </div>
-    <div class="top-btn" onclick="openCart()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-    </div>
-    <div class="top-btn" id="authBtn" onclick="openAuth()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <div class="top-btn" onclick="openAuth()">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     </div>
   </div>
 </div>
 
-<!-- SEARCH -->
-<div class="search-wrap">
-  <div class="search">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-    <input id="search" placeholder="Поиск игр и товаров..." oninput="render()">
+<!-- SEARCH TAB -->
+<div id="tab-search">
+  <div class="search-wrap">
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" placeholder="Поиск игр и товаров" oninput="renderProducts()">
+    </div>
+  </div>
+  <div class="sell-banner">
+    <h2>Зарабатывай на любимых играх</h2>
+    <p>Монетизируй игровые предметы, аккаунты и донат в одном месте</p>
+    <button class="big-btn" onclick="goTab('sell')">Начать продажу</button>
+  </div>
+  <div class="sec-head">Популярные игры</div>
+  <div class="seg-row">
+    <div class="seg active" onclick="filterGame('all',this)">Все</div>
+    <div class="seg" onclick="filterGame('Игры',this)">Игры</div>
+    <div class="seg" onclick="filterGame('Мобильные',this)">Мобильные игры</div>
+  </div>
+  <div class="game-grid" id="gameGrid"></div>
+  <div class="sec-head">Товары</div>
+  <div class="grid" id="productGrid"></div>
+</div>
+
+<!-- SELL TAB -->
+<div id="tab-sell" class="hidden">
+  <div class="sell-banner" style="margin-top:16px">
+    <h2>Более 1200 игр и приложений</h2>
+    <p>Продавайте товары для любимых игр и приложений в одном месте</p>
+    <button class="big-btn" onclick="openAdd()">Выставить товар</button>
+  </div>
+  <div class="sec-head">Выберите игру для продажи</div>
+  <div class="game-grid" id="sellGameGrid"></div>
+</div>
+
+<!-- CHATS TAB -->
+<div id="tab-chats" class="hidden">
+  <div class="sec-head" style="font-size:18px">Чаты</div>
+  <div id="chatList"></div>
+</div>
+
+<!-- PROFILE TAB -->
+<div id="tab-profile" class="hidden">
+  <div style="padding:16px">
+    <div class="prof-bal" onclick="goTab('deposit')">
+      <span>Баланс</span>
+      <b id="profBal">0 ₽</b>
+    </div>
+    <div id="profileContent"></div>
   </div>
 </div>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-tag">НОВЫЙ СЕЗОН</div>
-    <h2>Твой игровой маркет</h2>
-    <p>Аккаунты, валюта, скины и бусты — всё в одном месте</p>
-    <button class="hero-btn" onclick="openAdd()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-      Выставить товар
-    </button>
-  </div>
+<!-- CART / DEPOSIT / SETTINGS (скрытые вкладки) -->
+<div id="tab-cart" class="hidden">
+  <div class="sec-head" style="font-size:18px">Корзина</div>
+  <div style="padding:0 16px" id="cartItems"></div>
 </div>
 
-<!-- DEPOSIT -->
-<div class="sec-head">
-  <div class="sec-title">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-    Пополнение
+<div id="tab-deposit" class="hidden">
+  <div class="sec-head" style="font-size:18px">Пополнение баланса</div>
+  <div class="deposit" style="margin:0 16px">
+    <div class="tabs" style="display:flex;gap:6px;background:var(--bg);border-radius:12px;padding:5px;margin-bottom:14px">
+      <div class="tab active" style="flex:1;text-align:center;padding:9px;border-radius:8px;cursor:pointer;color:var(--accent);background:var(--panel2)" onclick="switchTab(this,'Steam')">Steam</div>
+      <div class="tab" style="flex:1;text-align:center;padding:9px;border-radius:8px;cursor:pointer;color:var(--muted)" onclick="switchTab(this,'Roblox')">Roblox</div>
+      <div class="tab" style="flex:1;text-align:center;padding:9px;border-radius:8px;cursor:pointer;color:var(--muted)" onclick="switchTab(this,'Telegram')">Telegram</div>
+      <div class="tab" style="flex:1;text-align:center;padding:9px;border-radius:8px;cursor:pointer;color:var(--muted)" onclick="switchTab(this,'UC')">UC</div>
+    </div>
+    <div class="dep-title" id="depTitle" style="font-size:14px;font-weight:800;margin-bottom:10px">Пополнение Steam</div>
+    <div class="dep-row" style="display:flex;gap:10px;margin-bottom:10px">
+      <div class="dep-field" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:9px 12px"><label style="font-size:11px;color:var(--muted)">Логин</label><input id="depLogin" placeholder="Логин" style="background:none;border:none;outline:none;color:var(--txt);font-size:14px;font-weight:700;width:100%"></div>
+      <div class="dep-field" style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:9px 12px"><label style="font-size:11px;color:var(--muted)">Сумма</label><input id="depAmount" type="number" value="1000" style="background:none;border:none;outline:none;color:var(--txt);font-size:14px;font-weight:700;width:100%"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:12px"><span>Комиссия 5%</span><span id="paySum" style="color:var(--accent);font-weight:700">1050 ₽</span></div>
+    <button class="big-btn" onclick="pay()">Оплатить</button>
   </div>
 </div>
-<div class="deposit">
-  <div class="tabs">
-    <div class="tab active" onclick="switchTab(this,'Steam')">Steam</div>
-    <div class="tab" onclick="switchTab(this,'Roblox')">Roblox</div>
-    <div class="tab" onclick="switchTab(this,'Telegram')">Telegram</div>
-    <div class="tab" onclick="switchTab(this,'UC')">UC</div>
-  </div>
-  <div class="dep-title" id="depTitle">Пополнение Steam</div>
-  <div class="dep-row">
-    <div class="dep-field"><label>Логин</label><input id="depLogin" placeholder="Логин"></div>
-    <div class="dep-field"><label>Сумма</label><input id="depAmount" type="number" value="1000"></div>
-  </div>
-  <div class="dep-info">
-    <div>Комиссия <span class="comm">5%</span></div>
-  </div>
-  <button class="pay-btn" onclick="pay()">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>
-    Оплатить <span id="paySum">1050 ₽</span>
-  </button>
-</div>
-
-<!-- FILTERS -->
-<div class="filters" id="filters">
-  <div class="chip active" onclick="setCat('',this)">Все</div>
-  <div class="chip" onclick="setCat('Аккаунты',this)">Аккаунты</div>
-  <div class="chip" onclick="setCat('Скины',this)">Скины</div>
-  <div class="chip" onclick="setCat('Валюта',this)">Валюта</div>
-  <div class="chip" onclick="setCat('Бусты',this)">Бусты</div>
-  <div class="chip" onclick="setCat('Ключи',this)">Ключи</div>
-  <div class="chip" onclick="setCat('Аксессуары',this)">Аксессуары</div>
-</div>
-
-<!-- PRODUCTS -->
-<div class="sec-head">
-  <div class="sec-title">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg>
-    Товары
-  </div>
-</div>
-<div class="grid" id="grid"></div>
 
 <!-- NAV -->
 <div class="nav">
-  <div class="nav-item active" onclick="scrollTo(0,0)">
+  <div class="nav-item active" id="nav-search" onclick="goTab('search')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
     Поиск
   </div>
-  <div class="nav-item" onclick="openAdd()">
+  <div class="nav-item" id="nav-prizes" onclick="goTab('prizes')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg>
+    Призы
+  </div>
+  <div class="nav-item" id="nav-sell" onclick="goTab('sell')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
     Продать
   </div>
-  <div class="nav-item" onclick="openCart()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-    <span class="nav-badge" id="cartCount">0</span>
-    Корзина
+  <div class="nav-item" id="nav-chats" onclick="goTab('chats')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    Чаты
   </div>
-  <div class="nav-item" onclick="openProfile()">
+  <div class="nav-item" id="nav-profile" onclick="goTab('profile')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     Профиль
   </div>
@@ -244,56 +240,42 @@
 <!-- AUTH -->
 <div class="modal-bg" id="authModal">
   <div class="modal">
-    <h2>Аккаунт <span onclick="closeModal('authModal')" style="cursor:pointer;color:var(--muted);font-size:20px">✕</span></h2>
+    <h2>Аккаунт <span onclick="closeModal('authModal')" style="cursor:pointer;color:var(--muted)">✕</span></h2>
     <div class="auth-tabs">
       <div class="auth-tab active" id="tabLogin" onclick="switchAuth('login')">Вход</div>
       <div class="auth-tab" id="tabReg" onclick="switchAuth('reg')">Регистрация</div>
     </div>
-    <div id="regFields" style="display:none">
-      <label>Имя (ник)</label>
-      <input id="regName" placeholder="Например: TonnRok">
-      <label>Логин</label>
-      <input id="regLogin" placeholder="Без пробелов">
-      <label>Пароль</label>
-      <input id="regPass" type="password" placeholder="Минимум 4 символа">
-      <label>Аватар</label>
-      <div class="avatar-picker" id="avatarPicker"></div>
+    <div id="regFields" class="hidden">
+      <label>Имя</label><input id="regName" placeholder="Например: TonnRok">
+      <label>Логин</label><input id="regLogin" placeholder="Без пробелов">
+      <label>Пароль</label><input id="regPass" type="password" placeholder="Минимум 4 символа">
+      <label>Аватар</label><div class="avatar-picker" id="avatarPicker"></div>
     </div>
     <div id="loginFields">
-      <label>Логин</label>
-      <input id="loginLogin" placeholder="Ваш логин">
-      <label>Пароль</label>
-      <input id="loginPass" type="password" placeholder="Ваш пароль">
+      <label>Логин</label><input id="loginLogin" placeholder="Ваш логин">
+      <label>Пароль</label><input id="loginPass" type="password" placeholder="Ваш пароль">
     </div>
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal('authModal')">Отмена</button>
       <button class="btn-save" id="authSubmit" onclick="submitAuth()">Войти</button>
     </div>
-    <div class="hint">Демо-аккаунт: логин <b>demo</b>, пароль <b>1234</b></div>
+    <div class="hint">Демо-аккаунт: логин demo, пароль 1234</div>
   </div>
 </div>
 
 <!-- ADD PRODUCT -->
 <div class="modal-bg" id="addModal">
   <div class="modal">
-    <h2>Выставить товар <span onclick="closeModal('addModal')" style="cursor:pointer;color:var(--muted);font-size:20px">✕</span></h2>
-    <label>Игра</label>
-    <input id="pGame" list="gameList" placeholder="Например: Brawl Stars">
-    <datalist id="gameList"></datalist>
-    <label>Название</label>
-    <input id="pName" placeholder="Например: 10000 гемов">
+    <h2>Выставить товар <span onclick="closeModal('addModal')" style="cursor:pointer;color:var(--muted)">✕</span></h2>
+    <label>Игра</label><input id="pGame" placeholder="Например: Brawl Stars">
+    <label>Название</label><input id="pName" placeholder="Например: 10000 гемов">
     <label>Категория</label>
-    <select id="pCat">
-      <option>Аккаунты</option><option>Скины</option><option>Валюта</option>
-      <option>Бусты</option><option>Ключи</option><option>Аксессуары</option>
-    </select>
-    <label>Цена (₽)</label>
-    <input id="pPrice" type="number" placeholder="990">
-    <label>Описание</label>
-    <textarea id="pDesc" placeholder="Короткое описание"></textarea>
-    <label>Фото из галереи</label>
+    <select id="pCat"><option>Аккаунты</option><option>Скины</option><option>Валюта</option><option>Бусты</option><option>Ключи</option><option>Аксессуары</option></select>
+    <label>Цена (₽)</label><input id="pPrice" type="number" placeholder="990">
+    <label>Описание</label><textarea id="pDesc"></textarea>
+    <label>Фото</label>
     <input type="file" id="pImgFile" accept="image/*" style="display:none" onchange="previewImage(this)">
-    <label for="pImgFile" class="upload-label">📷 Выбрать фото с телефона</label>
+    <label for="pImgFile" class="upload-label">Выбрать фото с телефона</label>
     <img id="imgPreview" class="img-preview">
     <div class="modal-actions">
       <button class="btn-cancel" onclick="closeModal('addModal')">Отмена</button>
@@ -302,58 +284,49 @@
   </div>
 </div>
 
-<!-- CART -->
-<div class="modal-bg" id="cartModal">
+<!-- CHAT -->
+<div class="modal-bg" id="chatModal">
   <div class="modal">
-    <h2>Корзина <span onclick="closeModal('cartModal')" style="cursor:pointer;color:var(--muted);font-size:20px">✕</span></h2>
-    <div id="cartItems"></div>
-    <button class="pay-btn" style="margin-top:16px" onclick="checkout()">Оплатить с баланса</button>
-  </div>
-</div>
-
-<!-- PROFILE -->
-<div class="modal-bg" id="profileModal">
-  <div class="modal">
-    <h2>Профиль <span onclick="closeModal('profileModal')" style="cursor:pointer;color:var(--muted);font-size:20px">✕</span></h2>
-    <div id="profileContent"></div>
- <!-- SETTINGS -->
-<div class="modal-bg" id="settingsModal">
-  <div class="modal">
-    <h2>Настройки <span onclick="closeModal('settingsModal')" style="cursor:pointer;color:var(--muted);font-size:20px">✕</span></h2>
-    <label>Имя</label>
-    <input id="setName" placeholder="Новое имя">
-    <label>Логин</label>
-    <input id="setLogin" placeholder="Новый логин">
-    <label>Новый пароль (оставь пустым, если не менять)</label>
-    <input id="setPass" type="password" placeholder="Новый пароль">
-    <div class="modal-actions">
-      <button class="btn-cancel" onclick="closeModal('settingsModal')">Отмена</button>
-      <button class="btn-save" onclick="saveSettings()">Сохранить</button>
+    <h2 id="chatTitle">Чат <span onclick="closeModal('chatModal')" style="cursor:pointer;color:var(--muted)">✕</span></h2>
+    <div id="chatMessages" style="min-height:120px;max-height:260px;overflow-y:auto;margin-bottom:10px"></div>
+    <div style="display:flex;gap:8px">
+      <input id="chatInput" placeholder="Сообщение..." style="flex:1;background:var(--bg);border:1px solid var(--border);color:var(--txt);padding:11px;border-radius:11px;outline:none">
+      <button class="btn-save" style="padding:0 16px;border-radius:11px;font-weight:800;cursor:pointer;border:none" onclick="sendMsg()">→</button>
     </div>
   </div>
-</div>
-
 <script>
-const GAMES = ["Brawl Stars","Dota 2","Counter-Strike 2","GTA V","Minecraft","Roblox","Fortnite","Valorant","League of Legends","Apex Legends","PUBG","PUBG Mobile","Call of Duty: Warzone","World of Warcraft","Overwatch 2","Rust","Rainbow Six Siege","Escape from Tarkov","Destiny 2","Genshin Impact","Honkai: Star Rail","Zenless Zone Zero","Wuthering Waves","Mobile Legends","Free Fire","Standoff 2","Clash Royale","Clash of Clans","Among Us","Fall Guys","Rocket League","EA FC 24","eFootball","The Sims 4","Stardew Valley","Terraria","Hollow Knight","Hades","Dead Cells","Celeste","Cuphead","Factorio","Cities: Skylines","Civilization VI","Age of Empires IV","StarCraft II","Elden Ring","Dark Souls III","Bloodborne","Sekiro","The Witcher 3","Cyberpunk 2077","Red Dead Redemption 2","Skyrim","Fallout 4","Baldur's Gate 3","God of War","The Last of Us","Spider-Man 2","Ghost of Tsushima","Horizon Zero Dawn","Resident Evil 4","Resident Evil Village","Silent Hill 2","Doom Eternal","Half-Life 2","Portal 2","Left 4 Dead 2","Payday 2","DayZ","ARK","Valheim","Raft","The Forest","Sons of the Forest","7 Days to Die","No Man's Sky","Sea of Thieves","Garry's Mod","VRChat","Phasmophobia","Lethal Company","It Takes Two","Human Fall Flat","Assassin's Creed Mirage","Assassin's Creed Valhalla","Far Cry 6","Forza Horizon 5","Gran Turismo 7","Need for Speed","BeamNG.drive","Euro Truck Simulator 2","War Thunder","World of Tanks","Hell Let Loose","Arma 3","Warframe","Path of Exile 2","Diablo IV","Lost Ark","Black Desert","Final Fantasy XIV","Persona 5 Royal","Monster Hunter Wilds","Nier: Automata","Subnautica","RimWorld","Planet Coaster","Kerbal Space Program","Astroneer","Space Engineers","Crossout","Warface","Titanfall 2","Battlefield 2042","Halo Infinite","Ori and the Will of the Wisps","Little Nightmares","Outlast","Dead Space","Poppy Playtime","Palworld","Marvel Rivals","Throne and Liberty","New World","Lineage 2","Guild Wars 2","Hogwarts Legacy","Mortal Kombat 1","Street Fighter 6","Tekken 8","Dragon Ball FighterZ","Naruto Storm 4","Punishing: Gray Raven","Arknights","Blue Archive","Pokemon GO","Pokemon Unite","Yu-Gi-Oh! Master Duel","Hearthstone","Balatro"];
-const UNIQUE_GAMES=[...new Set(GAMES)].sort();
-document.getElementById('gameList').innerHTML=UNIQUE_GAMES.map(g=>`<option value="${g}">`).join('');
-
-const DB = {
+const DB={
   get(k,def){try{return JSON.parse(localStorage.getItem('trm_'+k))??def}catch{return def}},
   set(k,v){localStorage.setItem('trm_'+k,JSON.stringify(v))}
 };
 
-let users = DB.get('users',[]);
-let currentUser = DB.get('current',null);
-let products = DB.get('products',null);
-let carts = DB.get('carts',{});
-let orders = DB.get('orders',[]);
+let users=DB.get('users',[]);
+let currentUser=DB.get('current',null);
+let products=DB.get('products',null);
+let carts=DB.get('carts',{});
+let orders=DB.get('orders',[]);
+let chats=DB.get('chats',null);
+
+const GAME_LIST=[
+  {id:'brawl',name:'Brawl Stars',subs:'Гемы, Аккаунты, Буст',icon:'BS',type:'Мобильные'},
+  {id:'roblox',name:'Roblox',subs:'Робуксы, Предметы, Аккаунты',icon:'RB',type:'Мобильные'},
+  {id:'dota',name:'Dota 2',subs:'Аккаунты, Скины, MMR',icon:'D2',type:'Игры'},
+  {id:'cs2',name:'CS2',subs:'Скины, Аккаунты, Ранги',icon:'CS',type:'Игры'},
+  {id:'pubg',name:'PUBG Mobile',subs:'UC, Аккаунты, Буст',icon:'PM',type:'Мобильные'},
+  {id:'genshin',name:'Genshin Impact',subs:'Primogems, Аккаунты',icon:'GI',type:'Мобильные'},
+  {id:'valo',name:'Valorant',subs:'Скины, Бусты, Аккаунты',icon:'VL',type:'Игры'},
+  {id:'mine',name:'Minecraft',subs:'Ключи, Аккаунты, Сервера',icon:'MC',type:'Игры'},
+  {id:'fort',name:'Fortnite',subs:'В-баксы, Аккаунты',icon:'FN',type:'Игры'},
+  {id:'free',name:'Free Fire',subs:'Алмазы, Аккаунты, Буст',icon:'FF',type:'Мобильные'},
+  {id:'clash',name:'Clash of Clans',subs:'Гемы, Аккаунты',icon:'CC',type:'Мобильные'},
+  {id:'chatgpt',name:'ChatGPT',subs:'Подписка, Аккаунты',icon:'AI',type:'Мобильные'}
+];
 
 if(!products){
   products=[
     {id:1,game:'Brawl Stars',name:'10000 гемов',cat:'Валюта',price:1490,desc:'Быстрая заливка',img:'https://picsum.photos/seed/brawl/400/300',seller:'TonnRok'},
-    {id:2,game:'Dota 2',name:'Аккаунт 8000 MMR',cat:'Аккаунты',price:15900,desc:'Immortal, все герои',img:'https://picsum.photos/seed/dota/400/300',seller:'TonnRok'},
-    {id:3,game:'Counter-Strike 2',name:'AK-47 Redline',cat:'Скины',price:3490,desc:'Float 0.18',img:'https://picsum.photos/seed/cs2/400/300',seller:'TonnRok'},
+    {id:2,game:'Dota 2',name:'Аккаунт 8000 MMR',cat:'Аккаунты',price:15900,desc:'Immortal',img:'https://picsum.photos/seed/dota/400/300',seller:'TonnRok'},
+    {id:3,game:'CS2',name:'AK-47 Redline',cat:'Скины',price:3490,desc:'Float 0.18',img:'https://picsum.photos/seed/cs2/400/300',seller:'TonnRok'},
     {id:4,game:'Genshin Impact',name:'5000 Primogems',cat:'Валюта',price:2990,desc:'Безопасно',img:'https://picsum.photos/seed/genshin/400/300',seller:'TonnRok'},
     {id:5,game:'Valorant',name:'Буст до Immortal',cat:'Бусты',price:7900,desc:'24/7',img:'https://picsum.photos/seed/valo/400/300',seller:'TonnRok'},
     {id:6,game:'Minecraft',name:'Java Edition ключ',cat:'Ключи',price:1890,desc:'Мгновенно',img:'https://picsum.photos/seed/mc/400/300',seller:'TonnRok'}
@@ -362,12 +335,22 @@ if(!products){
 }
 
 if(!users.length){
-  users=[{login:'demo',name:'Demo',pass:'1234',avatar:'🦊',balance:5000}];
+  users=[{login:'demo',name:'Demo',pass:'1234',avatar:'D',balance:5000}];
   DB.set('users',users);
 }
 
+if(!chats){
+  chats=[
+    {id:1,user:'Ochpochmak',avatar:'O',last:'Вы подтвердили получение',date:'28 нояб.',unread:0,msgs:[{from:'them',text:'Вы подтвердили получение'}]},
+    {id:2,user:'Уведомления',avatar:'У',last:'Ваш товар снят с продажи',date:'17 авг.',unread:4,msgs:[{from:'them',text:'Ваш товар снят с продажи (30 дней).'}]},
+    {id:3,user:'Поддержка',avatar:'П',last:'Не общайтесь за пределами чата',date:'29 окт.',unread:1,msgs:[{from:'them',text:'Не общайтесь за пределами чата.'}]}
+  ];
+  DB.set('chats',chats);
+}
+
 let currentImg='';
-let currentCat='';
+let selectedAvatar='D';
+let activeGameFilter='all';
 
 function updateAuthUI(){
   const pill=document.getElementById('balPill');
@@ -375,15 +358,13 @@ function updateAuthUI(){
     pill.style.display='block';
     const u=users.find(x=>x.login===currentUser);
     document.getElementById('balTop').textContent=(u?.balance||0).toLocaleString('ru-RU')+' ₽';
-  } else {
-    pill.style.display='none';
-  }
+  } else pill.style.display='none';
 }
 
 function openAuth(){document.getElementById('authModal').classList.add('active')}
 function closeModal(id){document.getElementById(id).classList.remove('active')}
 function switchAuth(mode){
-  const loginMode = mode==='login';
+  const loginMode=mode==='login';
   document.getElementById('tabLogin').classList.toggle('active',loginMode);
   document.getElementById('tabReg').classList.toggle('active',!loginMode);
   document.getElementById('loginFields').style.display=loginMode?'block':'none';
@@ -391,8 +372,7 @@ function switchAuth(mode){
   document.getElementById('authSubmit').textContent=loginMode?'Войти':'Зарегистрироваться';
 }
 
-const AVATARS=['🦊','🐉','🐺','🦁','🐯','🐼','🦄','🐸','👾','🤖'];
-let selectedAvatar='🦊';
+const AVATARS=['D','A','B','C','E','F','G','H'];
 document.getElementById('avatarPicker').innerHTML=AVATARS.map(a=>`<div class="avatar-opt" onclick="pickAvatar('${a}',this)">${a}</div>`).join('');
 function pickAvatar(a,el){selectedAvatar=a;document.querySelectorAll('.avatar-opt').forEach(x=>x.classList.remove('sel'));el.classList.add('sel')}
 
@@ -404,111 +384,80 @@ function submitAuth(){
     const u=users.find(x=>x.login===login);
     if(!u||u.pass!==pass)return alert('Неверный логин или пароль');
     currentUser=login;DB.set('current',login);
-    closeModal('authModal');updateAuthUI();render();
-    alert('Добро пожаловать, '+u.name+'!');
+    closeModal('authModal');updateAuthUI();goTab('profile');
   } else {
     const name=document.getElementById('regName').value.trim();
     const login=document.getElementById('regLogin').value.trim();
     const pass=document.getElementById('regPass').value;
-    if(!name||!login||pass.length<4)return alert('Заполните все поля (пароль от 4 символов)');
-    if(users.find(x=>x.login===login))return alert('Такой логин уже занят');
+    if(!name||!login||pass.length<4)return alert('Заполните поля, пароль от 4 символов');
+    if(users.find(x=>x.login===login))return alert('Логин занят');
     users.push({login,name,pass,avatar:selectedAvatar,balance:0});
-    DB.set('users',users);
-    currentUser=login;DB.set('current',login);
-    closeModal('authModal');updateAuthUI();render();
-    alert('Аккаунт создан! Теперь можешь пополнить баланс.');
+    DB.set('users',users);currentUser=login;DB.set('current',login);
+    closeModal('authModal');updateAuthUI();goTab('profile');
   }
 }
 
-function openProfile(){
-  if(!currentUser)return openAuth();
-  document.getElementById('profileModal').classList.add('active');
-  renderProfile();
-}
-
-function renderProfile(){
-  const u=users.find(x=>x.login===currentUser);
-  const myOrders=orders.filter(o=>o.user===currentUser);
-  document.getElementById('profileContent').innerHTML=`
-    <div class="profile-avatar">${u.avatar}</div>
-    <div class="profile-name">${u.name}</div>
-    <div class="profile-login">@${u.login}</div>
-    <div class="balance-card">
-      <div class="lbl">Баланс</div>
-      <div class="val">${u.balance.toLocaleString('ru-RU')} ₽</div>
-      <div style="display:flex;gap:8px">
-        <button class="mini-btn primary" onclick="scrollToDeposit()">Пополнить</button>
-        <button class="mini-btn" onclick="closeModal('profileModal');openSettings()">Настройки</button>
-      </div>
-    </div>
-    <div style="font-weight:800;font-size:15px;margin-bottom:8px">История покупок</div>
-    ${myOrders.length?myOrders.map(o=>`
-      <div class="order-row">
-        <b>${o.total.toLocaleString('ru-RU')} ₽</b> — ${o.items.map(i=>i.name).join(', ')}
-        <small style="display:block;color:var(--muted);font-size:11px;margin-top:3px">${new Date(o.date).toLocaleString('ru-RU')}</small>
-      </div>
-    `).join(''):'<div class="empty" style="padding:20px 0">Покупок ещё не было</div>'}
-    <div style="margin-top:14px">
-      <button class="mini-btn" style="width:100%" onclick="logout()">Выйти из аккаунта</button>
-    </div>
-  `;
-}
-
-function scrollToDeposit(){
-  closeModal('profileModal');
-  document.querySelector('.deposit').scrollIntoView({behavior:'smooth',block:'center'});
-}
-
-function openSettings(){
-  const u=users.find(x=>x.login===currentUser);
-  document.getElementById('setName').value=u.name;
-  document.getElementById('setLogin').value=u.login;
-  document.getElementById('setPass').value='';
-  document.getElementById('settingsModal').classList.add('active');
-}
-
-function saveSettings(){
-  const u=users.find(x=>x.login===currentUser);
-  const name=document.getElementById('setName').value.trim();
-  const login=document.getElementById('setLogin').value.trim();
-  const pass=document.getElementById('setPass').value;
-  if(!name||!login)return alert('Имя и логин не могут быть пустыми');
-  if(login!==u.login&&users.find(x=>x.login===login))return alert('Логин занят');
-  u.name=name;u.login=login;
-  if(pass.length>=4)u.pass=pass; else if(pass.length>0)return alert('Пароль от 4 символов');
-  currentUser=login;
-  DB.set('users',users);DB.set('current',login);
-  closeModal('settingsModal');updateAuthUI();renderProfile();
-  alert('Настройки сохранены');
-}
-
-function logout(){
-  currentUser=null;DB.set('current',null);
-  closeModal('profileModal');updateAuthUI();
-  alert('Вы вышли из аккаунта');
-}
-
-function render(){
-  const q=document.getElementById('search').value.toLowerCase();
-  const filtered=products.filter(p=>{
-    const ms=p.name.toLowerCase().includes(q)||(p.game||'').toLowerCase().includes(q)||(p.desc||'').toLowerCase().includes(q);
-    const mc=!currentCat||p.cat===currentCat;
-    return ms&&mc;
+function goTab(tab){
+  ['search','sell','chats','profile','cart','deposit','prizes'].forEach(t=>{
+    const el=document.getElementById('tab-'+t);
+    if(el)el.classList.toggle('hidden',t!==tab);
   });
-  const grid=document.getElementById('grid');
-  if(!filtered.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">Ничего не найдено 🫤</div>';return}
-  grid.innerHTML=filtered.map(p=>`
+  ['search','prizes','sell','chats','profile'].forEach(t=>{
+    const n=document.getElementById('nav-'+t);
+    if(n)n.classList.toggle('active',t===tab);
+  });
+  if(tab==='profile')renderProfile();
+  if(tab==='chats')renderChats();
+  if(tab==='search')renderGameGrid();
+  if(tab==='sell')renderSellGrid();
+}
+
+function renderGameGrid(){
+  const g=document.getElementById('gameGrid');
+  const list=GAME_LIST.filter(x=>activeGameFilter==='all'||x.type===activeGameFilter);
+  g.innerHTML=list.map(x=>`
+    <div class="game-tile" onclick="filterProductsByGame('${x.name}')">
+      <div class="game-icon">${x.icon}</div>
+      <div class="game-name">${x.name}</div>
+      <div class="game-subs">${x.subs}</div>
+    </div>`).join('');
+}
+
+function renderSellGrid(){
+  document.getElementById('sellGameGrid').innerHTML=GAME_LIST.map(x=>`
+    <div class="game-tile" onclick="openAdd('${x.name}')">
+      <div class="game-icon">${x.icon}</div>
+      <div class="game-name">${x.name}</div>
+    </div>`).join('');
+}
+
+function filterGame(type,el){
+  activeGameFilter=type;
+  document.querySelectorAll('.seg').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');renderGameGrid();
+}
+
+function filterProductsByGame(name){
+  document.getElementById('search').value=name;
+  renderProducts();
+}
+
+function renderProducts(){
+  const q=document.getElementById('search').value.toLowerCase();
+  const list=products.filter(p=>p.name.toLowerCase().includes(q)||(p.game||'').toLowerCase().includes(q)||(p.desc||'').toLowerCase().includes(q));
+  const grid=document.getElementById('productGrid');
+  if(!list.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1">Ничего не найдено</div>';return}
+  grid.innerHTML=list.map(p=>`
     <div class="card">
       <img class="card-img" src="${p.img||'https://picsum.photos/seed/'+p.id+'/400/300'}" onerror="this.src='https://picsum.photos/seed/fb/400/300'">
       <div class="card-body">
-        <div class="tag-row"><span class="tag auto">⚡ Автовыдача</span><span class="tag safe">✓ Безопасно</span></div>
+        <div class="tag-row"><span class="tag auto">Автовыдача</span><span class="tag safe">Безопасно</span></div>
         <div class="card-game">${p.game||'Игра'}</div>
         <div class="card-title">${p.name}</div>
-        <div class="card-seller">👤 ${p.seller||'Продавец'}</div>
+        <div class="card-seller">${p.seller||'Продавец'}</div>
         <div class="card-bottom">
           <div class="card-price">${p.price.toLocaleString('ru-RU')} <small>₽</small></div>
           <div style="display:flex;gap:5px">
-            <button class="del-mini" onclick="deleteProduct(${p.id})">🗑</button>
             <button class="add-mini" onclick="addToCart(${p.id})">+</button>
           </div>
         </div>
@@ -516,15 +465,10 @@ function render(){
     </div>`).join('');
 }
 
-function setCat(c,el){
-  currentCat=c;
-  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
-  el.classList.add('active');render();
-}
-
-function openAdd(){
+function openAdd(game){
   if(!currentUser)return openAuth();
   document.getElementById('addModal').classList.add('active');
+  if(game)document.getElementById('pGame').value=game;
 }
 function previewImage(input){
   const f=input.files[0];if(!f)return;
@@ -538,19 +482,13 @@ function saveProduct(){
   const price=parseFloat(document.getElementById('pPrice').value);
   if(!name||isNaN(price)||price<0)return alert('Заполни название и цену');
   products.unshift({id:Date.now(),game:game||'Не указана',name,cat:document.getElementById('pCat').value,price,desc:document.getElementById('pDesc').value.trim(),img:currentImg,seller:users.find(x=>x.login===currentUser)?.name||'Продавец'});
-  DB.set('products',products);render();closeModal('addModal');
+  DB.set('products',products);renderProducts();closeModal('addModal');
   currentImg='';document.getElementById('imgPreview').style.display='none';
-  document.getElementById('pImgFile').value='';
   ['pGame','pName','pPrice','pDesc'].forEach(id=>document.getElementById(id).value='');
-}
-function deleteProduct(id){
-  if(!confirm('Удалить?'))return;
-  products=products.filter(p=>p.id!==id);DB.set('products',products);render();
 }
 
 function getCart(){if(!currentUser)return[];return carts[currentUser]||[]}
 function setCart(c){if(!currentUser)return;carts[currentUser]=c;DB.set('carts',carts);updateCartCount()}
-
 function addToCart(id){
   if(!currentUser)return openAuth();
   const cart=getCart();
@@ -561,79 +499,115 @@ function addToCart(id){
 }
 function updateCartCount(){
   const c=getCart();
-  document.getElementById('cartCount').textContent=c.reduce((s,x)=>s+x.qty,0);
+  const el=document.querySelector('.nav-item:nth-child(3) .nav-badge');
+  if(el)el.textContent=c.reduce((s,x)=>s+x.qty,0);
 }
-function openCart(){if(!currentUser)return openAuth();document.getElementById('cartModal').classList.add('active');renderCart()}
-function renderCart(){
-  const c=getCart(),el=document.getElementById('cartItems');
-  if(!c.length){el.innerHTML='<div class="empty">Корзина пуста 🛒</div>';return}
-  el.innerHTML=c.map(x=>`
-    <div class="cart-item">
-      <img src="${x.img||'https://picsum.photos/seed/'+x.id+'/100/100'}">
-      <div class="cart-item-info"><b>${x.name}</b><span>${(x.price*x.qty).toLocaleString('ru-RU')} ₽</span></div>
-      <div class="qty">
-        <button onclick="changeQty(${x.id},-1)">−</button><span>${x.qty}</span>
-        <button onclick="changeQty(${x.id},1)">+</button>
-      </div>
-      <button class="remove" onclick="removeFromCart(${x.id})">✕</button>
-    </div>`).join('')+`
-    <div class="total"><span>Итого:</span><span>${c.reduce((s,x)=>s+x.price*x.qty,0).toLocaleString('ru-RU')} ₽</span></div>`;
-}
-function changeQty(id,d){
-  const c=getCart();const it=c.find(x=>x.id===id);if(!it)return;
-  it.qty+=d;if(it.qty<=0)c.splice(c.indexOf(it),1);
-  setCart(c);renderCart();
-}
-function removeFromCart(id){setCart(getCart().filter(x=>x.id!==id));renderCart()}
 
-function checkout(){
-  if(!currentUser)return openAuth();
-  const cart=getCart();
-  if(!cart.length)return alert('Корзина пуста');
-  const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+function renderProfile(){
+  if(!currentUser){document.getElementById('profileContent').innerHTML='<div class="empty">Войдите в аккаунт</div>';document.getElementById('profBal').textContent='—';return}
   const u=users.find(x=>x.login===currentUser);
-  if(u.balance<total){
-    if(confirm(`Не хватает ${ (total-u.balance).toLocaleString('ru-RU') } ₽.\nПополнить баланс?`)){
-      closeModal('cartModal');scrollToDeposit();
-    }
-    return;
-  }
-  u.balance-=total;
-  orders.push({user:currentUser,total,items:cart,date:Date.now()});
-  DB.set('users',users);DB.set('orders',orders);
-  setCart([]);updateAuthUI();
-  closeModal('cartModal');renderCart();
-  alert(`✅ Оплачено!\nСписано: ${total.toLocaleString('ru-RU')} ₽\nОстаток: ${u.balance.toLocaleString('ru-RU')} ₽`);
+  document.getElementById('profBal').textContent=u.balance.toLocaleString('ru-RU')+' ₽';
+  document.getElementById('profileContent').innerHTML=`
+    <div class="prof-head">
+      <div class="prof-av">${u.avatar}</div>
+      <div class="prof-info">
+        <b>${u.name}</b>
+        <div class="stars">★★★★★ 5.0</div>
+        <small>На TonnRok с 2025</small>
+      </div>
+    </div>
+    <div class="prof-tabs">
+      <div class="ptab active" onclick="profTab('my',this)">Мои товары</div>
+      <div class="ptab" onclick="profTab('buys',this)">Покупки</div>
+      <div class="ptab" onclick="profTab('sales',this)">Продажи</div>
+    </div>
+    <div id="profBody">
+      <div class="empty">Нет товаров<br>Пора выставить свой товар на продажу</div>
+      <button class="big-btn" onclick="openAdd()">Выставить товар</button>
+    </div>
+    <div style="margin-top:18px">
+      <div style="font-weight:800;font-size:14px;margin-bottom:8px">Способы оплаты</div>
+      <div class="pay-row">
+        <div class="pay-badge">Карта</div><div class="pay-badge">СБП</div><div class="pay-badge">Visa</div><div class="pay-badge">Mastercard</div><div class="pay-badge">МИР</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:8px">
+      <button class="btn-cancel" style="flex:1;padding:11px;border-radius:10px;font-weight:800;border:1px solid var(--border);cursor:pointer" onclick="logout()">Выйти</button>
+    </div>
+  `;
 }
 
-let currentTab='Steam';
-function switchTab(el,name){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');currentTab=name;
-  document.getElementById('depTitle').textContent='Пополнение '+name;
+function profTab(tab,el){
+  document.querySelectorAll('.ptab').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  const body=document.getElementById('profBody');
+  if(tab==='my'){
+    const mine=products.filter(p=>p.seller===users.find(x=>x.login===currentUser)?.name);
+    body.innerHTML=mine.length?mine.map(p=>`<div class="order-row"><b>${p.price} ₽</b> — ${p.name}</div>`).join(''):'<div class="empty">Нет товаров</div>';
+  } else if(tab==='buys'){
+    const myOrders=orders.filter(o=>o.user===currentUser);
+    body.innerHTML=myOrders.length?myOrders.map(o=>`<div class="order-row"><b>${o.total} ₽</b> — ${o.items.map(i=>i.name).join(', ')}</div>`).join(''):'<div class="empty">Покупок не было</div>';
+  } else {
+    body.innerHTML='<div class="empty">Продаж пока нет</div>';
+  }
 }
+
+function logout(){currentUser=null;DB.set('current',null);updateAuthUI();goTab('search')}
+
+function renderChats(){
+  document.getElementById('chatList').innerHTML=chats.map(c=>`
+    <div class="chat-row" onclick="openChat(${c.id})">
+      <div class="chat-av">${c.avatar}</div>
+      <div class="chat-meta"><b>${c.user}</b><p>${c.last}</p></div>
+      <div class="chat-right"><span>${c.date}</span>${c.unread?`<span class="badge">${c.unread}</span>`:''}</div>
+    </div>`).join('');
+}
+
+let activeChat=null;
+function openChat(id){
+  activeChat=chats.find(c=>c.id===id);
+  document.getElementById('chatTitle').innerHTML=`${activeChat.user} <span onclick="closeModal('chatModal')" style="cursor:pointer;color:var(--muted)">✕</span>`;
+  renderChatMsgs();
+  document.getElementById('chatModal').classList.add('active');
+}
+function renderChatMsgs(){
+  const el=document.getElementById('chatMessages');
+  el.innerHTML=activeChat.msgs.map(m=>`<div class="chat-msg ${m.from==='me'?'me':'them'}">${m.text}</div>`).join('');
+  el.scrollTop=el.scrollHeight;
+}
+function sendMsg(){
+  const inp=document.getElementById('chatInput');
+  const t=inp.value.trim();if(!t||!activeChat)return;
+  activeChat.msgs.push({from:'me',text:t});activeChat.last=t;
+  DB.set('chats',chats);inp.value='';renderChatMsgs();renderChats();
+}
+
 function pay(){
   if(!currentUser)return openAuth();
   const login=document.getElementById('depLogin').value.trim();
   const amt=parseFloat(document.getElementById('depAmount').value)||0;
   if(!login)return alert('Введите логин');
-  if(amt<50)return alert('Мин. сумма 50 ₽');
+  if(amt<50)return alert('Минимум 50 ₽');
   const u=users.find(x=>x.login===currentUser);
-  u.balance+=amt;
-  DB.set('users',users);updateAuthUI();
-  alert(`✅ Баланс пополнен на ${amt.toLocaleString('ru-RU')} ₽\nСервис: ${currentTab}\nЛогин: ${login}\nНовый баланс: ${u.balance.toLocaleString('ru-RU')} ₽`);
+  u.balance+=amt;DB.set('users',users);updateAuthUI();renderProfile();
+  alert('Баланс пополнен на '+amt+' ₽');
 }
 document.getElementById('depAmount').addEventListener('input',e=>{
   const v=parseFloat(e.target.value)||0;
   document.getElementById('paySum').textContent=Math.round(v*1.05).toLocaleString('ru-RU')+' ₽';
 });
 
+function switchTab(el,name){
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active');t.style.background='';t.style.color='var(--muted)'});
+  el.classList.add('active');el.style.background='var(--panel2)';el.style.color='var(--accent)';
+  document.getElementById('depTitle').textContent='Пополнение '+name;
+}
+
 document.querySelectorAll('.modal-bg').forEach(m=>{
   m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('active')});
 });
 
-if(currentUser&&!users.find(x=>x.login===currentUser))currentUser=null;
-updateAuthUI();updateCartCount();render();
+updateAuthUI();renderGameGrid();renderProducts();renderChats();
 </script>
 </body>
-  </html>
+</html>           
